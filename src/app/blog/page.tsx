@@ -56,8 +56,17 @@ export default function BlogPage() {
                       month: 'long',
                       day: 'numeric',
                       year: 'numeric',
+                      timeZone: 'UTC',
                     })}
                   </span>
+                  {post.modified !== post.date && (
+                    <span>Updated {new Date(post.modified).toLocaleDateString('en-US', {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric',
+                      timeZone: 'UTC',
+                    })}</span>
+                  )}
                   <span className="flex items-center gap-1">
                     <User className="h-3.5 w-3.5" />
                     {post.author}

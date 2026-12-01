@@ -70,6 +70,29 @@ export default function AboutPage() {
           </div>
         ))}
       </div>
+
+      <section id="editorial-review" className="mt-16 rounded-xl border border-border bg-card p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--cyan)]">
+          Editorial review
+        </p>
+        <h2 className="mt-2 text-2xl font-bold text-foreground">Jeremy Wilson</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Founder and operator, CyberBench</p>
+        <p className="mt-4 leading-relaxed text-muted-foreground">
+          Jeremy oversees CyberBench as a VISO Group product. He previously served as Director of
+          Information Security at a publicly traded company and brings hands-on context from building
+          and operating cybersecurity marketplace and security-product workflows. His review focuses
+          on practical buyer fit, defensible claims, and clear disclosure when a VISO Group offering
+          appears in CyberBench content.
+        </p>
+        <a
+          href="https://www.linkedin.com/in/j-wilson1/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 inline-flex text-sm font-medium text-[var(--cyan)] hover:underline"
+        >
+          View Jeremy Wilson on LinkedIn
+        </a>
+      </section>
     </div>
   );
 }

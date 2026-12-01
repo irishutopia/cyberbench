@@ -1,12 +1,11 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { Calendar, User, ArrowLeft, Tag } from 'lucide-react';
+import { Calendar, User, ArrowLeft, Tag, BadgeCheck } from 'lucide-react';
 import { SITE_NAME, SITE_URL } from '@/lib/constants';
 import { getPostBySlug, getAllSlugs, renderMarkdown } from '@/lib/blog';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import ScanCTA from '@/components/scan/ScanCTA';
-import JsonLd from '@/components/seo/JsonLd';
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -30,6 +29,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       description: post.description,
       type: 'article',
       publishedTime: post.date,
+      modifiedTime: post.modified,
       authors: [post.author],
       tags: post.tags,
     },
@@ -65,7 +65,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       url: SITE_URL,
     },
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.modified,
+    ...(post.reviewer && {
+      editor: {
+        '@type': 'Person',
+        name: post.reviewer,
+        ...(post.reviewerUrl && { url: `${SITE_URL}${post.reviewerUrl}` }),
+      },
+    }),
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
     keywords: post.tags.join(', '),
   };
@@ -116,18 +123,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd).replace(/</g, '\\u003c') }}
       />
       {faqJsonLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c') }}
         />
       )}
       {itemListJsonLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd).replace(/</g, '\\u003c') }}
         />
       )}
 
@@ -146,17 +153,51 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
             <span className="flex items-center gap-1">
               <Calendar className="h-4 w-4" />
-              {new Date(post.date).toLocaleDateString('en-US', {
+              Published {new Date(post.date).toLocaleDateString('en-US', {
                 month: 'long',
                 day: 'numeric',
                 year: 'numeric',
+                timeZone: 'UTC',
               })}
             </span>
+            {post.modified !== post.date && (
+              <span className="flex items-center gap-1">
+                <BadgeCheck className="h-4 w-4" />
+                Reviewed and updated {new Date(post.modified).toLocaleDateString('en-US', {
+                  month: 'long',
+                  day: 'numeric',
+                  year: 'numeric',
+                  timeZone: 'UTC',
+                })}
+              </span>
+            )}
             <span className="flex items-center gap-1">
               <User className="h-4 w-4" />
               {post.author}
             </span>
           </div>
+
+          {post.reviewer && (
+            <div className="mt-5 rounded-lg border border-border bg-card/60 p-4 text-sm">
+              <p className="font-medium text-foreground">
+                Reviewed by{' '}
+                {post.reviewerUrl ? (
+                  <Link href={post.reviewerUrl} className="text-[var(--cyan)] hover:underline">
+                    {post.reviewer}
+                  </Link>
+                ) : (
+                  post.reviewer
+                )}
+              </p>
+              {post.reviewerTitle && (
+                <p className="mt-1 text-muted-foreground">{post.reviewerTitle}</p>
+              )}
+              <p className="mt-2 text-xs text-muted-foreground">
+                CyberBench separates original publication dates from substantive review dates and
+                discloses operator relationships in the guide.
+              </p>
+            </div>
+          )}
 
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             {post.title}

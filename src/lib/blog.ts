@@ -21,6 +21,10 @@ export interface BlogPost {
   description: string;
   author: string;
   date: string;
+  modified: string;
+  reviewer: string | null;
+  reviewerTitle: string | null;
+  reviewerUrl: string | null;
   image: string | null;
   tags: string[];
   content: string;
@@ -34,6 +38,10 @@ export interface BlogPostMeta {
   description: string;
   author: string;
   date: string;
+  modified: string;
+  reviewer: string | null;
+  reviewerTitle: string | null;
+  reviewerUrl: string | null;
   image: string | null;
   tags: string[];
 }
@@ -53,6 +61,10 @@ export function getAllPosts(): BlogPostMeta[] {
       description: data.description || '',
       author: data.author || 'CyberBench Team',
       date: data.date || '',
+      modified: data.modified || data.date || '',
+      reviewer: data.reviewer || null,
+      reviewerTitle: data.reviewerTitle || null,
+      reviewerUrl: data.reviewerUrl || null,
       image: data.image || null,
       tags: data.tags || [],
     };
@@ -79,6 +91,10 @@ export function getPostBySlug(slug: string): BlogPost | null {
         description: data.description || '',
         author: data.author || 'CyberBench Team',
         date: data.date || '',
+        modified: data.modified || data.date || '',
+        reviewer: data.reviewer || null,
+        reviewerTitle: data.reviewerTitle || null,
+        reviewerUrl: data.reviewerUrl || null,
         image: data.image || null,
         tags: data.tags || [],
         content,
@@ -124,7 +140,6 @@ export function renderMarkdown(md: string): string {
   html = html.replace(/\|(.+)\|/g, (match) => {
     const cells = match.split('|').filter((c) => c.trim());
     if (cells.every((c) => /^[\s-:]+$/.test(c))) return ''; // skip separator row
-    const isHeader = false; // simplified
     const cellHtml = cells
       .map((c) => `<td class="border border-border px-3 py-2 text-sm">${c.trim()}</td>`)
       .join('');
