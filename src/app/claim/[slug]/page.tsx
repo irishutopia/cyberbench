@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getProviderBySlug, getAllProviderSlugs } from '@/lib/data';
+import { getClaimableProviderBySlug, getAllProviderSlugs } from '@/lib/data';
 import { SITE_NAME } from '@/lib/constants';
 import ClaimForm from '@/components/forms/ClaimForm';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
@@ -16,7 +16,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const provider = await getProviderBySlug(slug);
+  const provider = await getClaimableProviderBySlug(slug);
   if (!provider) return { title: 'Provider Not Found' };
 
   return {
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ClaimProviderPage({ params }: PageProps) {
   const { slug } = await params;
-  const provider = await getProviderBySlug(slug);
+  const provider = await getClaimableProviderBySlug(slug);
   if (!provider) notFound();
 
   const breadcrumbs = [

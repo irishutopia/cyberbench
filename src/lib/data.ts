@@ -1,4 +1,4 @@
-import { createServerClient } from '@/lib/supabase/server';
+import { createAdminClient, createServerClient } from '@/lib/supabase/server';
 import { SERVICE_CATEGORIES, PROVIDERS, CITIES } from '@/lib/seed-data';
 import { ITEMS_PER_PAGE, US_STATES, stateToSlug, cityToSlug } from '@/lib/constants';
 import { FOUNDING_TOTAL_SPOTS } from '@/lib/stripe';
@@ -248,6 +248,31 @@ export async function getProviderBySlug(
 
   const providers = buildLocalProviders();
   return providers.find((p) => p.slug === slug) || null;
+}
+
+// Claim pages must be able to resolve an unpublished draft listing without
+// making that listing public in the provider directory. This lookup runs only
+// on the server and returns the minimum data needed to render the claim form.
+export async function getClaimableProviderBySlug(
+  slug: string
+): Promise<Pick<Provider, 'id' | 'slug' | 'name' | 'status' | 'is_claimed'> | null> {
+  if (!isSupabaseConfigured() || !process.env.SUPABASE_SERVICE_ROLE_KEY) return null;
+
+  try {
+    const supabase = createAdminClient();
+    const { data, error } = await supabase
+      .from('providers')
+      .select('id, slug, name, status, is_claimed')
+      .eq('slug', slug)
+      .in('status', ['draft', 'active'])
+      .eq('is_claimed', false)
+      .single();
+
+    if (error || !data) return null;
+    return data;
+  } catch {
+    return null;
+  }
 }
 
 export async function getAllProviderSlugs(): Promise<string[]> {
