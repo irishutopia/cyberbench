@@ -5,9 +5,6 @@ slug: "how-to-choose-budget-cybersecurity-assessment-mid-market"
 author: "CyberBench Editorial Team"
 date: "2026-12-11"
 modified: "2026-12-11"
-reviewer: "Jeremy Wilson"
-reviewerTitle: "Founder and operator, CyberBench; former Director of Information Security"
-reviewerUrl: "/about#editorial-review"
 tags:
   - Cybersecurity Assessment
   - Mid-Market Security
@@ -242,13 +239,13 @@ Ask for technical evidence, clear prioritization, affected scope, limitations, a
 
 No. CyberBench is a VISO Group product. VISO Group also provides cybersecurity advisory services and operates ThreatScope. When a VISO offering appears in CyberBench content, the relationship should be disclosed. CyberBench matching also uses provider fit and profile-status signals, including paid-tier priority described on its provider pricing page.
 
-## Disclosure and reviewer block
+## Disclosure and publication note
 
 **Operator relationship:** CyberBench is operated by VISO Group. VISO Group provides cybersecurity advisory services and operates ThreatScope. The VISO fixed-fee example in this guide is included as a transparent, directly verifiable reference point, not as a universal market benchmark or independent ranking.
 
 **Marketplace mechanics:** Directory data can be assembled from public information. Claimed and verified status are displayed separately. Matching uses fit and profile-status signals, and paid Verified or Featured status can affect placement or routing. Buyers remain responsible for provider diligence.
 
-**Editorial reviewer:** Jeremy Wilson, Founder and operator, CyberBench. Reviewed December 11, 2026 for buyer-first framing, source accuracy, current marketplace mechanics, and clear disclosure of the VISO offering.
+**Publication note:** Prepared by the CyberBench Editorial Team and published December 11, 2026.
 
 ## Sources and related guides
 

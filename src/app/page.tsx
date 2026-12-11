@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Shield, Search, Award, TrendingUp, CheckCircle, ArrowRight, Users } from 'lucide-react';
 import SearchBar from '@/components/layout/SearchBar';
-import JsonLd from '@/components/seo/JsonLd';
 import ScanCTA from '@/components/scan/ScanCTA';
 import { getCategories, getStats } from '@/lib/data';
 import { SITE_URL } from '@/lib/constants';
@@ -17,8 +16,6 @@ export default async function HomePage() {
 
   return (
     <>
-      <JsonLd type="website" />
-
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-border">
         {/* Background gradient */}

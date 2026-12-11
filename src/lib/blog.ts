@@ -111,52 +111,149 @@ export function getAllSlugs(): string[] {
   return getAllPosts().map((p) => p.slug);
 }
 
-// Simple markdown → HTML (no external lib needed for basic rendering)
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function renderTextFormatting(value: string): string {
+  return escapeHtml(value)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>');
+}
+
+function renderInline(value: string): string {
+  const linkPattern = /\[([^\]]+)\]\(([^)]+)\)/g;
+  let output = '';
+  let cursor = 0;
+
+  for (const match of value.matchAll(linkPattern)) {
+    const matchIndex = match.index ?? 0;
+    output += renderTextFormatting(value.slice(cursor, matchIndex));
+
+    const rawHref = match[2].trim();
+    const safeHref = /^(?:https?:\/\/|mailto:|\/|#)/.test(rawHref) ? rawHref : '#';
+    output += `<a href="${escapeHtml(safeHref)}" class="text-[var(--cyan)] hover:underline">${renderTextFormatting(match[1])}</a>`;
+    cursor = matchIndex + match[0].length;
+  }
+
+  return output + renderTextFormatting(value.slice(cursor));
+}
+
+function tableCells(line: string): string[] {
+  return line
+    .trim()
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((cell) => cell.trim());
+}
+
+function isTableSeparator(line: string): boolean {
+  const cells = tableCells(line);
+  return cells.length > 0 && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
+}
+
+// Repository-owned Markdown is escaped before formatting and rendered as complete block elements.
 export function renderMarkdown(md: string): string {
-  let html = md;
+  const lines = md.replace(/\r\n/g, '\n').split('\n');
+  const blocks: string[] = [];
+  let index = 0;
 
-  // Headers
-  html = html.replace(/^### (.+)$/gm, '<h3 class="mt-8 mb-3 text-xl font-semibold text-foreground">$1</h3>');
-  html = html.replace(/^## (.+)$/gm, '<h2 class="mt-10 mb-4 text-2xl font-bold text-foreground">$1</h2>');
-  html = html.replace(/^# (.+)$/gm, '<h2 class="mt-10 mb-4 text-3xl font-bold text-foreground">$1</h2>');
+  while (index < lines.length) {
+    const line = lines[index];
+    const trimmed = line.trim();
 
-  // Bold and italic
-  html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-  html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
+    if (!trimmed) {
+      index += 1;
+      continue;
+    }
 
-  // Links
-  html = html.replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" class="text-[var(--cyan)] hover:underline">$1</a>');
+    const heading = /^(#{1,3})\s+(.+)$/.exec(trimmed);
+    if (heading) {
+      const level = heading[1].length === 3 ? 3 : 2;
+      const classes = level === 3
+        ? 'mt-8 mb-3 text-xl font-semibold text-foreground'
+        : `mt-10 mb-4 ${heading[1].length === 1 ? 'text-3xl' : 'text-2xl'} font-bold text-foreground`;
+      blocks.push(`<h${level} class="${classes}">${renderInline(heading[2])}</h${level}>`);
+      index += 1;
+      continue;
+    }
 
-  // Unordered lists
-  html = html.replace(/^- (.+)$/gm, '<li class="ml-6 list-disc text-muted-foreground">$1</li>');
+    if (/^---+$/.test(trimmed)) {
+      blocks.push('<hr class="my-8 border-border" />');
+      index += 1;
+      continue;
+    }
 
-  // Ordered lists
-  html = html.replace(/^\d+\. (.+)$/gm, '<li class="ml-6 list-decimal text-muted-foreground">$1</li>');
+    if (trimmed.startsWith('|') && index + 1 < lines.length && isTableSeparator(lines[index + 1])) {
+      const headers = tableCells(trimmed);
+      index += 2;
+      const rows: string[][] = [];
+      while (index < lines.length && lines[index].trim().startsWith('|') && lines[index].trim()) {
+        rows.push(tableCells(lines[index]));
+        index += 1;
+      }
+      const headerHtml = headers
+        .map((cell) => `<th scope="col" class="border border-border bg-card px-3 py-2 text-left text-sm font-semibold text-foreground">${renderInline(cell)}</th>`)
+        .join('');
+      const bodyHtml = rows
+        .map((row) => `<tr>${row.map((cell) => `<td class="border border-border px-3 py-2 text-sm text-muted-foreground">${renderInline(cell)}</td>`).join('')}</tr>`)
+        .join('');
+      blocks.push(`<div class="my-6 overflow-x-auto"><table class="w-full border-collapse"><thead><tr>${headerHtml}</tr></thead><tbody>${bodyHtml}</tbody></table></div>`);
+      continue;
+    }
 
-  // Horizontal rules
-  html = html.replace(/^---$/gm, '<hr class="my-8 border-border" />');
+    const unordered = /^-\s+(.+)$/.exec(trimmed);
+    if (unordered) {
+      const items: string[] = [];
+      while (index < lines.length) {
+        const item = /^-\s+(.+)$/.exec(lines[index].trim());
+        if (!item) break;
+        items.push(`<li class="text-muted-foreground">${renderInline(item[1])}</li>`);
+        index += 1;
+      }
+      blocks.push(`<ul class="my-4 ml-6 list-disc space-y-1">${items.join('')}</ul>`);
+      continue;
+    }
 
-  // Tables
-  html = html.replace(/\|(.+)\|/g, (match) => {
-    const cells = match.split('|').filter((c) => c.trim());
-    if (cells.every((c) => /^[\s-:]+$/.test(c))) return ''; // skip separator row
-    const cellHtml = cells
-      .map((c) => `<td class="border border-border px-3 py-2 text-sm">${c.trim()}</td>`)
-      .join('');
-    return `<tr>${cellHtml}</tr>`;
-  });
+    const ordered = /^\d+\.\s+(.+)$/.exec(trimmed);
+    if (ordered) {
+      const items: string[] = [];
+      while (index < lines.length) {
+        const item = /^\d+\.\s+(.+)$/.exec(lines[index].trim());
+        if (!item) break;
+        items.push(`<li class="text-muted-foreground">${renderInline(item[1])}</li>`);
+        index += 1;
+      }
+      blocks.push(`<ol class="my-4 ml-6 list-decimal space-y-1">${items.join('')}</ol>`);
+      continue;
+    }
 
-  // Paragraphs (lines that aren't already HTML)
-  html = html
-    .split('\n\n')
-    .map((block) => {
-      const trimmed = block.trim();
-      if (!trimmed) return '';
-      if (trimmed.startsWith('<')) return trimmed;
-      if (trimmed.startsWith('<li')) return `<ul class="my-4 space-y-1">${trimmed}</ul>`;
-      return `<p class="my-4 leading-relaxed text-muted-foreground">${trimmed.replace(/\n/g, '<br />')}</p>`;
-    })
-    .join('\n');
+    if (trimmed.startsWith('>')) {
+      const quoteLines: string[] = [];
+      while (index < lines.length && lines[index].trim().startsWith('>')) {
+        quoteLines.push(lines[index].trim().replace(/^>\s?/, ''));
+        index += 1;
+      }
+      blocks.push(`<blockquote class="my-6 border-l-4 border-[var(--cyan)] pl-4 text-muted-foreground"><p>${renderInline(quoteLines.join(' '))}</p></blockquote>`);
+      continue;
+    }
 
-  return html;
+    const paragraphLines: string[] = [];
+    while (index < lines.length) {
+      const candidate = lines[index].trim();
+      if (!candidate || /^(#{1,3})\s+/.test(candidate) || /^---+$/.test(candidate) || /^-\s+/.test(candidate) || /^\d+\.\s+/.test(candidate) || candidate.startsWith('>')) break;
+      if (candidate.startsWith('|') && index + 1 < lines.length && isTableSeparator(lines[index + 1])) break;
+      paragraphLines.push(candidate);
+      index += 1;
+    }
+    blocks.push(`<p class="my-4 leading-relaxed text-muted-foreground">${paragraphLines.map(renderInline).join('<br />')}</p>`);
+  }
+
+  return blocks.join('\n');
 }

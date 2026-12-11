@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Users, CheckCircle, Shield } from 'lucide-react';
 import GetMatchedForm from './GetMatchedForm';
 import { SITE_URL } from '@/lib/constants';
@@ -40,6 +41,22 @@ export default function GetMatchedPage() {
             </div>
           ))}
         </div>
+      </div>
+
+      <div className="mb-8 rounded-xl border border-border bg-card p-6 text-sm leading-relaxed text-muted-foreground">
+        <h2 className="text-lg font-semibold text-foreground">How matching works</h2>
+        <p className="mt-3">
+          CyberBench is operated by VISO Group. Your request is matched only to claimed providers
+          in the selected service category. Matching considers service fit, provider profile status,
+          and same-state availability. Paid Verified and Featured status can affect priority, as
+          described on the <Link href="/pricing" className="text-[var(--cyan)] hover:underline">provider pricing page</Link>.
+        </p>
+        <p className="mt-3">
+          If providers match, CyberBench shares your submitted contact and project details with up
+          to three of them and notifies them about the request. Verification status is shown
+          separately, and buyers remain responsible for provider diligence. If no provider matches,
+          the request is recorded for follow-up.
+        </p>
       </div>
 
       <GetMatchedForm />

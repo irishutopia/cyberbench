@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Calendar, User, ArrowLeft, Tag, BadgeCheck } from 'lucide-react';
-import { SITE_NAME, SITE_URL } from '@/lib/constants';
+import { SITE_URL } from '@/lib/constants';
 import { getPostBySlug, getAllSlugs, renderMarkdown } from '@/lib/blog';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import ScanCTA from '@/components/scan/ScanCTA';
@@ -60,11 +60,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       '@type': 'Organization',
       name: post.author,
     },
-    publisher: {
-      '@type': 'Organization',
-      name: SITE_NAME,
-      url: SITE_URL,
-    },
+    publisher: { '@id': `${SITE_URL}/#organization` },
     datePublished: post.date,
     dateModified: post.modified,
     ...(post.reviewer && {
