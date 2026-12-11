@@ -121,7 +121,7 @@ Treat all ranges as planning estimates, not quotes. Confirm current pricing, ass
 - **Want a mid-market-priced platform with hands-on guidance?** → ThreatScope.
 - **Multi-entity enterprise with a mature SOC?** → CyCognito / Cortex Xpanse / Bitsight.
 
-Not sure where you land? [Get matched with vetted providers on CyberBench](https://cyberbench.net/get-matched) for free, or [run a free external domain scan](https://cyberbench.net/scan) to see your exposure today.
+Not sure where you land? [Get matched with vetted providers on CyberBench](https://www.cyberbench.net/get-matched) for free, or [run a free external domain scan](https://www.cyberbench.net/scan) to see your exposure today.
 
 ## Editorial methodology and sources
 
@@ -154,4 +154,4 @@ Usually not. Mid-market organizations with a single-entity footprint often find 
 Vulnerability scanning checks assets you already know about. EASM first discovers the assets you don't know about — shadow IT, forgotten subdomains, exposed services — and then assesses and prioritizes their risk continuously.
 
 **How do I get started?**
-Start with a free external scan to baseline your exposure, then match to a platform or provider that fits your footprint and budget. [CyberBench's free matching](https://cyberbench.net/get-matched) connects you with vetted options at no cost.
+Start with a free external scan to baseline your exposure, then match to a platform or provider that fits your footprint and budget. [CyberBench's free matching](https://www.cyberbench.net/get-matched) connects you with vetted options at no cost.

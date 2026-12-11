@@ -104,7 +104,7 @@ These are not like-for-like offers. Compare hours, named resources, implementati
 - **Regulated / federal-adjacent SMB?** → DeepSeas, Total Assure.
 - **Mid-market wanting retained advisory at accessible pricing + attack-surface visibility?** → VISO Group.
 
-Not sure which fits? [Get matched with vetted vCISO firms on CyberBench](https://cyberbench.net/get-matched) for free.
+Not sure which fits? [Get matched with vetted vCISO firms on CyberBench](https://www.cyberbench.net/get-matched) for free.
 
 ## Editorial methodology and sources
 
@@ -136,4 +136,4 @@ A firm provides retained executive advisory from experienced leaders. A platform
 Common triggers: preparing for SOC 2/ISO 27001/HIPAA/CMMC, meeting customer or insurer requirements, post-incident, or when security has outgrown the IT team but doesn't yet justify a full-time CISO.
 
 **How do I choose the right vCISO firm?**
-Match strengths to your need — compliance depth, industry specialization, team vs solo, retained vs platform. A [free match](https://cyberbench.net/get-matched) compares vetted options quickly.
+Match strengths to your need — compliance depth, industry specialization, team vs solo, retained vs platform. A [free match](https://www.cyberbench.net/get-matched) compares vetted options quickly.

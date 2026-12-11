@@ -122,7 +122,7 @@ export default function PricingPage() {
           Pricing for every stage
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
-          Start free. Upgrade when you're ready for more visibility, verified trust signals,
+          Start free. Upgrade when you&apos;re ready for more visibility, verified trust signals,
           and qualified buyer leads.
         </p>
 

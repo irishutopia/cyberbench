@@ -82,7 +82,7 @@ export default function UpgradeTierSection({ providerId, currentTier, currentSta
         return;
       }
       if (data.url) {
-        window.location.href = data.url;
+        window.location.assign(data.url);
       }
     } catch {
       setError('Network error. Please try again.');

@@ -79,7 +79,7 @@ The retainer's real value isn't just the lower rate — it's the guaranteed SLA 
 - **Want a senior boutique for hands-on DFIR?** → LMG Security
 - **Not sure you're even ready?** → start with an **IR plan + tabletop** and pick a retainer before an incident
 
-Not sure who fits? [Get matched with vetted incident response providers on CyberBench](https://cyberbench.net/get-matched) for free, or [run a free external domain scan](https://cyberbench.net/scan) to reduce the exposure that leads to incidents in the first place.
+Not sure who fits? [Get matched with vetted incident response providers on CyberBench](https://www.cyberbench.net/get-matched) for free, or [run a free external domain scan](https://www.cyberbench.net/scan) to reduce the exposure that leads to incidents in the first place.
 
 ## Frequently asked questions
 
@@ -96,4 +96,4 @@ MDR is day-to-day monitoring/containment; IR is deep breach investigation and re
 Yes — most lack in-house forensics, and speed is everything. A plan plus a retainer is the baseline.
 
 **How do we choose?**
-SLA, senior-analyst access, retained rates, forensic/ransomware depth, insurer coordination, industry fit. [A free match](https://cyberbench.net/get-matched) shortlists quickly.
+SLA, senior-analyst access, retained rates, forensic/ransomware depth, insurer coordination, industry fit. [A free match](https://www.cyberbench.net/get-matched) shortlists quickly.

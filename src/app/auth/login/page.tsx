@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Shield, Mail, ArrowRight, CheckCircle } from 'lucide-react';
-import { supabase } from '@/lib/supabase/client';
+import { getSupabaseClient } from '@/lib/supabase/client';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -17,6 +17,7 @@ export default function LoginPage() {
     setError('');
 
     try {
+      const supabase = getSupabaseClient();
       const { error: authError } = await supabase.auth.signInWithOtp({
         email,
         options: {

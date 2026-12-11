@@ -84,7 +84,7 @@ Credit-based PTaaS can bring a single scoped test well under these ranges for sm
 - **Prefer a boutique, manual-led firm?** → Raxis, LMG Security.
 - **Worried about what changes *between* tests?** → pair any pentest with continuous external monitoring (run a free scan to baseline).
 
-Not sure who fits? [Get matched with vetted penetration testing providers on CyberBench](https://cyberbench.net/get-matched) for free, or [run a free external domain scan](https://cyberbench.net/scan) to baseline your exposure first.
+Not sure who fits? [Get matched with vetted penetration testing providers on CyberBench](https://www.cyberbench.net/get-matched) for free, or [run a free external domain scan](https://www.cyberbench.net/scan) to baseline your exposure first.
 
 ## Frequently asked questions
 
@@ -101,4 +101,4 @@ Usually yes — most often because SOC 2, PCI, HIPAA, ISO 27001, or a customer s
 At least annually and after major changes. Pair it with continuous external monitoring to catch exposures that appear between tests.
 
 **What should I look for in a provider?**
-Scope match, OSCP/OSCE/CREST-certified human testers, a recognized methodology, an actionable report, and a free retest. [A free match](https://cyberbench.net/get-matched) compares vetted options quickly.
+Scope match, OSCP/OSCE/CREST-certified human testers, a recognized methodology, an actionable report, and a free retest. [A free match](https://www.cyberbench.net/get-matched) compares vetted options quickly.

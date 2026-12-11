@@ -27,6 +27,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     openGraph: {
       title: post.title,
       description: post.description,
+      url: `${SITE_URL}/blog/${slug}`,
       type: 'article',
       publishedTime: post.date,
       modifiedTime: post.modified,
@@ -70,6 +71,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       editor: {
         '@type': 'Person',
         name: post.reviewer,
+        ...(post.reviewerTitle && { jobTitle: post.reviewerTitle }),
         ...(post.reviewerUrl && { url: `${SITE_URL}${post.reviewerUrl}` }),
       },
     }),
@@ -111,6 +113,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         }
       : null;
 
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+      { '@type': 'ListItem', position: 3, name: post.title, item: `${SITE_URL}/blog/${post.slug}` },
+    ],
+  };
+
   return (
     <>
       <Breadcrumbs
@@ -124,6 +136,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd).replace(/</g, '\\u003c') }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }}
       />
       {faqJsonLd && (
         <script
@@ -228,9 +244,21 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           dangerouslySetInnerHTML={{ __html: contentHtml }}
         />
 
-        {/* Scan CTA */}
+        {/* Primary article CTA */}
         <div className="mt-12">
-          <ScanCTA variant="banner" />
+          {post.slug === 'how-to-choose-budget-cybersecurity-assessment-mid-market' ? (
+            <div className="rounded-xl border border-[var(--cyan)]/30 bg-[var(--cyan)]/5 p-8 text-center">
+              <h2 className="text-2xl font-bold text-foreground">Get a shortlist based on your actual scope</h2>
+              <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
+                Describe the assessment you need and CyberBench will match you with up to three relevant listed providers. Matching is free for buyers, and profile status is shown separately.
+              </p>
+              <Link href="/get-matched" className="mt-6 inline-flex rounded-lg bg-[var(--cyan)] px-6 py-3 font-semibold text-black hover:opacity-90">
+                Get Matched
+              </Link>
+            </div>
+          ) : (
+            <ScanCTA variant="banner" />
+          )}
         </div>
 
         {/* Back to blog */}

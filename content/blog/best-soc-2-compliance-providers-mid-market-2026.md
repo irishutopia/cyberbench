@@ -72,7 +72,7 @@ The platform's ROI argument is real: it replaces roughly 150–300 hours of manu
 - **Want software + audit from one vendor?** → Thoropass
 - **No one to own the program day-to-day?** → add a **vCISO / readiness partner** on top of whichever platform you pick
 
-Not sure where to start? [Get matched with vetted compliance providers on CyberBench](https://cyberbench.net/get-matched) for free, or [run a free external domain scan](https://cyberbench.net/scan) to baseline your security posture first.
+Not sure where to start? [Get matched with vetted compliance providers on CyberBench](https://www.cyberbench.net/get-matched) for free, or [run a free external domain scan](https://www.cyberbench.net/scan) to baseline your security posture first.
 
 ## Frequently asked questions
 
@@ -89,4 +89,4 @@ If no one internally owns policies, gap remediation, and audit prep, yes — a v
 Type I is point-in-time; Type II covers a monitoring window (3–12 months). Most start with Type I, then Type II.
 
 **Which platform is best for mid-market?**
-Depends on your team and stack — see the framework above, or [get a free match](https://cyberbench.net/get-matched).
+Depends on your team and stack — see the framework above, or [get a free match](https://www.cyberbench.net/get-matched).

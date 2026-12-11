@@ -157,4 +157,4 @@ Don't wait for an attacker to map your attack surface for you.
 
 ---
 
-*[ThreatScope](https://threatscope.io) provides automated external attack surface assessment. Run your [free scan](/scan) today and see what attackers see.*
+*[ThreatScope](https://www.viso.group/threatscope) provides automated external attack surface assessment. ThreatScope and CyberBench are both operated by VISO Group, so this link is an operator disclosure rather than an independent endorsement. Run your [free scan](/scan) today and review your external exposure.*

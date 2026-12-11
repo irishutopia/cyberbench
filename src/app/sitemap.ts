@@ -11,24 +11,24 @@ import {
 } from '@/lib/data';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date().toISOString();
+  const directorySnapshotDate = '2026-12-11';
 
   // Static pages
   const staticPages: MetadataRoute.Sitemap = [
-    { url: SITE_URL, lastModified: now, changeFrequency: 'daily', priority: 1.0 },
-    { url: `${SITE_URL}/providers`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${SITE_URL}/services`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${SITE_URL}/locations`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${SITE_URL}/claim`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${SITE_URL}/scan`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
+    { url: SITE_URL, lastModified: '2026-08-26', changeFrequency: 'daily', priority: 1.0 },
+    { url: `${SITE_URL}/providers`, lastModified: '2026-08-26', changeFrequency: 'daily', priority: 0.9 },
+    { url: `${SITE_URL}/services`, lastModified: '2026-08-26', changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/locations`, lastModified: '2026-08-26', changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/claim`, lastModified: '2026-08-26', changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE_URL}/about`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${SITE_URL}/scan`, lastModified: '2026-08-26', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE_URL}/blog`, lastModified: '2026-12-11', changeFrequency: 'weekly', priority: 0.7 },
   ];
 
   // Blog posts
   const blogPages: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: post.modified || post.date || now,
+    lastModified: post.modified || post.date,
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }));
@@ -36,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Provider pages
   const providerPages: MetadataRoute.Sitemap = PROVIDERS.map((p) => ({
     url: `${SITE_URL}/providers/${p.slug}`,
-    lastModified: now,
+    lastModified: directorySnapshotDate,
     changeFrequency: 'weekly' as const,
     priority: 0.8,
   }));
@@ -53,7 +53,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter(({ providers }) => providers.length > 0)
     .map(({ category }) => ({
       url: `${SITE_URL}/services/${category.slug}`,
-      lastModified: now,
+      lastModified: directorySnapshotDate,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     }));
@@ -63,7 +63,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const populatedStates = states.filter((state) => state.providerCount > 0);
   const statePages: MetadataRoute.Sitemap = populatedStates.map((state) => ({
       url: `${SITE_URL}/locations/${state.slug}`,
-      lastModified: now,
+      lastModified: directorySnapshotDate,
       changeFrequency: 'weekly' as const,
       priority: 0.7,
     }));
@@ -79,7 +79,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .filter((city) => city.providerCount > 0)
       .map((city) => ({
         url: `${SITE_URL}/locations/${state.slug}/${city.slug}`,
-        lastModified: now,
+        lastModified: directorySnapshotDate,
         changeFrequency: 'weekly' as const,
         priority: 0.7,
       }))
@@ -88,7 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const combos = await getAllLocationServiceCombos();
   const comboPages: MetadataRoute.Sitemap = combos.map((combo) => ({
     url: `${SITE_URL}/locations/${combo.stateSlug}/${combo.citySlug}/${combo.serviceSlug}`,
-    lastModified: now,
+    lastModified: directorySnapshotDate,
     changeFrequency: 'weekly' as const,
     priority: 0.6,
   }));

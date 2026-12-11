@@ -100,7 +100,7 @@ Treat these figures as budget ranges rather than quotes. Validate minimum commit
 - **Large or compliance-heavy and needing a broad managed-security portfolio?** → Trustwave (LevelBlue).
 - **Want to see your external exposure before buying monitoring?** → run a free scan / add ThreatScope.
 
-Not sure where to start? [Get matched with vetted MSSP and MDR providers on CyberBench](https://cyberbench.net/get-matched) for free, or [run a free external domain scan](https://cyberbench.net/scan) first.
+Not sure where to start? [Get matched with vetted MSSP and MDR providers on CyberBench](https://www.cyberbench.net/get-matched) for free, or [run a free external domain scan](https://www.cyberbench.net/scan) first.
 
 ## Editorial methodology and sources
 
@@ -132,4 +132,4 @@ An MSSP manages a broad set of services; MDR focuses on detecting and actively r
 Most lack a 24/7 in-house security team — exactly the gap an MSSP or MDR fills, usually far cheaper than building an internal SOC.
 
 **How do I choose the right MSSP?**
-Confirm 24/7 SOC coverage, real response (not just alerts), compliance support for your frameworks, and transparent scope. A [free match](https://cyberbench.net/get-matched) compares vetted providers quickly.
+Confirm 24/7 SOC coverage, real response (not just alerts), compliance support for your frameworks, and transparent scope. A [free match](https://www.cyberbench.net/get-matched) compares vetted providers quickly.

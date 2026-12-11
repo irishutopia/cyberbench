@@ -15,28 +15,37 @@ Managed security (MSSP), virtual CISO (vCISO), penetration testing, incident res
 
 ## For buyers
 
-Use [Get Matched](https://cyberbench.net/get-matched) to be connected with providers, or run a [free domain scan](https://cyberbench.net/scan). Matching is free and providers only receive your request if they fit your stated needs.
+Use [Get Matched](https://www.cyberbench.net/get-matched) to be connected with providers, or run a [free domain scan](https://www.cyberbench.net/scan). Matching is free and providers only receive your request if they fit your stated needs.
 
 ## For providers
 
-[List your company](https://cyberbench.net/list-your-company) to appear in the directory and receive buyer matches. Tiers: Basic (free), Verified, Featured, and Founding.
+[List your company](https://www.cyberbench.net/list-your-company) to appear in the directory and receive buyer matches. Tiers: Basic (free), Verified, Featured, and Founding.
 
 ## Key links
 
-- [Home](https://cyberbench.net)
-- [Get Matched](https://cyberbench.net/get-matched)
-- [Browse Providers](https://cyberbench.net/providers)
-- [Services](https://cyberbench.net/services)
-- [Locations](https://cyberbench.net/locations)
-- [Free Domain Scan](https://cyberbench.net/scan)
-- [List Your Company](https://cyberbench.net/list-your-company)
-- [Blog](https://cyberbench.net/blog)
+- [Home](https://www.cyberbench.net)
+- [Get Matched](https://www.cyberbench.net/get-matched)
+- [Browse Providers](https://www.cyberbench.net/providers)
+- [Services](https://www.cyberbench.net/services)
+- [Locations](https://www.cyberbench.net/locations)
+- [Free Domain Scan](https://www.cyberbench.net/scan)
+- [List Your Company](https://www.cyberbench.net/list-your-company)
+- [Blog](https://www.cyberbench.net/blog)
+
+## Buyer guides
+
+- [How to Choose and Budget for a Cybersecurity Assessment](https://www.cyberbench.net/blog/how-to-choose-budget-cybersecurity-assessment-mid-market)
+- [How to Choose a Cybersecurity Provider](https://www.cyberbench.net/blog/how-to-choose-cybersecurity-provider)
+- [Best Virtual CISO Firms for Mid-Market Companies](https://www.cyberbench.net/blog/best-vciso-firms-mid-market-2026)
+- [Best Penetration Testing Companies for Mid-Market Companies](https://www.cyberbench.net/blog/best-penetration-testing-companies-mid-market-2026)
+- [Best EASM Platforms for Mid-Market Companies](https://www.cyberbench.net/blog/best-easm-platforms-mid-market-2026)
+- [What Is External Attack Surface Management?](https://www.cyberbench.net/blog/what-is-external-attack-surface-management)
 
 ## Related
 
-- VISO Group (operator / virtual CISO & ThreatScope): https://viso.group
+- VISO Group (operator / virtual CISO & ThreatScope): https://www.viso.group
 - VAIO Group (AI operations): https://vaio.group
 
 ## Contact
 
-For inquiries, email jeremy@viso.group or visit https://cyberbench.net/about
+For inquiries, email jeremy@viso.group or visit https://www.cyberbench.net/about
