@@ -26,13 +26,14 @@ const TIERS = [
       'Self-serve directory listing',
       'Basic company profile',
       'Appears in search & browse',
+      'Get Matched eligibility after claim approval',
+      'Match notification emails',
       'Free forever',
     ],
     notIncluded: [
       'Verified badge',
       'Category placement boost',
       'Profile analytics',
-      'Lead notifications',
       'Priority Get Matched routing',
     ],
   },
@@ -58,7 +59,7 @@ const TIERS = [
       'Category placement (above Basic)',
       'Profile analytics dashboard',
       'Lead notification emails',
-      'Get Matched eligibility',
+      'Matching priority above Basic',
     ],
     notIncluded: [
       'Top-of-category placement',
@@ -73,7 +74,7 @@ const TIERS = [
     monthly: 299,
     annual: 2990,
     annualMonthly: 249.17,
-    description: 'Dominate your categories and be first in line when buyers are ready to choose.',
+    description: 'Increase category visibility and matching priority for buyer inquiries.',
     icon: Crown,
     iconColor: 'text-amber-400',
     iconBg: 'bg-amber-400/10',
@@ -88,7 +89,7 @@ const TIERS = [
       'Homepage rotation (featured spotlight)',
       'Priority Get Matched routing',
       'Richer profile with enhanced media',
-      'First dibs on qualified buyer leads',
+      'Matching priority above Verified (below Founding)',
     ],
     notIncluded: [],
   },
@@ -99,8 +100,8 @@ const COMPARISON_ROWS = [
   { label: 'Verified badge', basic: false, verified: true, featured: true },
   { label: 'Category placement boost', basic: false, verified: 'Above Basic', featured: 'Top of category' },
   { label: 'Profile analytics', basic: false, verified: true, featured: true },
-  { label: 'Lead notifications', basic: false, verified: true, featured: true },
-  { label: 'Get Matched routing', basic: false, verified: 'Standard', featured: 'Priority' },
+  { label: 'Match notification emails', basic: 'After claim approval', verified: true, featured: true },
+  { label: 'Get Matched routing', basic: 'Eligible after claim approval', verified: 'Above Basic', featured: 'Above Verified' },
   { label: 'Homepage rotation', basic: false, verified: false, featured: true },
   { label: 'Richer profile', basic: false, verified: false, featured: true },
 ];
@@ -123,7 +124,7 @@ export default function PricingPage() {
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
           Start free. Upgrade when you&apos;re ready for more visibility, verified trust signals,
-          and qualified buyer leads.
+          and buyer inquiries.
         </p>
 
         {/* Billing toggle */}
@@ -230,12 +231,12 @@ export default function PricingPage() {
           {
             icon: Zap,
             title: 'Get Matched engine',
-            body: 'Buyers submit a request and our system routes them to the best-fit providers. Verified and Featured providers rank first.',
+            body: 'Claimed providers in the requested service category may be matched, including Basic listings. Priority is Founding, then Featured, then Verified, then Basic; same-state availability also influences ordering. Up to three matches are shown. Leads and introductions are not guaranteed.',
           },
           {
             icon: Bell,
-            title: 'Real-time lead alerts',
-            body: 'Get notified the moment a buyer contacts you or matches with your listing — no waiting, no manual checking.',
+            title: 'Email notifications',
+            body: 'We attempt email notifications for matched buyer inquiries. Email acceptance does not confirm delivery, and inquiries are not independently qualified.',
           },
         ].map((item) => {
           const Icon = item.icon;

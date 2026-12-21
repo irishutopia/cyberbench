@@ -48,6 +48,8 @@ const BUDGET_OPTIONS = [
 
 interface MatchResult {
   matchCount: number;
+  providerNotificationsAccepted: number;
+  buyerNotificationAccepted: boolean;
   providers: { name: string; slug: string }[];
 }
 
@@ -122,7 +124,9 @@ export default function GetMatchedForm() {
         return;
       }
 
-      setResult({ matchCount: json.matchCount, providers: json.providers });
+      setResult({ matchCount: json.matchCount ?? 0, providers: json.providers ?? [],
+        providerNotificationsAccepted: json.providerNotificationsAccepted ?? 0,
+        buyerNotificationAccepted: json.buyerNotificationAccepted === true });
     } catch {
       setError('Network error. Please check your connection and try again.');
     } finally {
@@ -146,7 +150,12 @@ export default function GetMatchedForm() {
         {result.matchCount > 0 ? (
           <>
             <p className="mt-2 text-muted-foreground">
-              Check your inbox — we&apos;ve sent you their details and notified them about your project.
+              Your request is saved. Our email service accepted notifications for {result.providerNotificationsAccepted} of {result.matchCount} providers.
+              Acceptance does not confirm delivery or guarantee a response.
+              {result.providerNotificationsAccepted < result.matchCount && ' Some introductions need follow-up.'}
+              {result.buyerNotificationAccepted
+                ? ' Your confirmation email was also accepted; check your inbox and spam folder.'
+                : ' We could not confirm your confirmation email was accepted. Keep these results; you do not need to resubmit.'}
             </p>
             <ul className="mt-4 space-y-2 text-left">
               {result.providers.map((p) => (
@@ -163,7 +172,7 @@ export default function GetMatchedForm() {
           </>
         ) : (
           <p className="mt-2 text-muted-foreground">
-            No providers matched your criteria right now. Our team will follow up shortly.
+            No claimed providers currently match this request. Your request has been saved for review. You do not need to resubmit.
           </p>
         )}
         <div className="mt-6 flex justify-center gap-3">

@@ -25,15 +25,15 @@ export default function GetMatchedPage() {
           <span className="text-[var(--cyan)]"> Cybersecurity Provider</span>
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          Describe what you need and we&apos;ll connect you with up to 3 relevant providers
-          who specialize in exactly that. No spam, no cold calls — just the right fit.
+          Describe what you need to find up to 3 potential providers in your selected service category.
+          Matches, introductions, and provider responses are not guaranteed.
         </p>
 
         <div className="mt-6 flex flex-wrap justify-center gap-4 text-sm text-muted-foreground">
           {[
             { icon: CheckCircle, text: 'Up to 3 matched providers' },
             { icon: Shield, text: 'Verification status shown clearly' },
-            { icon: Users, text: 'Introductions, not ads' },
+            { icon: Users, text: 'Contact sharing with matched providers' },
           ].map((item) => (
             <div key={item.text} className="flex items-center gap-1.5">
               <item.icon className="h-4 w-4 text-[var(--cyan)]" />
@@ -48,12 +48,12 @@ export default function GetMatchedPage() {
         <p className="mt-3">
           CyberBench is operated by VISO Group. Your request is matched only to claimed providers
           in the selected service category. Matching considers service fit, provider profile status,
-          and same-state availability. Paid Verified and Featured status can affect priority, as
+          and same-state availability. Claimed Basic providers are eligible. Priority is Founding, then Featured, then Verified, then Basic, as
           described on the <Link href="/pricing" className="text-[var(--cyan)] hover:underline">provider pricing page</Link>.
         </p>
         <p className="mt-3">
           If providers match, CyberBench shares your submitted contact and project details with up
-          to three of them and notifies them about the request. Verification status is shown
+          to three of them through attempted email notifications. Email acceptance does not confirm delivery. Verification status is shown
           separately, and buyers remain responsible for provider diligence. If no provider matches,
           the request is recorded for follow-up.
         </p>

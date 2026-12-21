@@ -1,16 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/server';
+import { sendMatchEmails, type MatchedProvider } from '@/lib/get-matched';
 
 const TURNSTILE_SECRET = process.env.TURNSTILE_SECRET_KEY || '';
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
 
 async function verifyTurnstile(token: string, ip: string | null): Promise<boolean> {
   if (!TURNSTILE_SECRET) {
@@ -32,142 +24,6 @@ async function verifyTurnstile(token: string, ip: string | null): Promise<boolea
   } catch (err) {
     console.error('Turnstile verification error:', err);
     return false;
-  }
-}
-
-interface MatchedProvider {
-  id: string;
-  name: string;
-  slug: string;
-  description: string | null;
-  contact_email: string | null;
-  is_founding: boolean;
-  is_verified: boolean;
-  is_featured: boolean;
-  state_code: string | null;
-}
-
-async function sendResendEmail(
-  resendKey: string,
-  to: string,
-  subject: string,
-  html: string,
-) {
-  await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${resendKey}`,
-    },
-    body: JSON.stringify({
-      from: 'CyberBench <notifications@viso.group>',
-      to,
-      subject,
-      html,
-    }),
-  });
-}
-
-async function sendMatchEmails(
-  resendKey: string,
-  buyer: {
-    name: string;
-    email: string;
-    company: string | null;
-    stateCode: string;
-    budget: string | null;
-    need: string;
-    categoryName: string;
-  },
-  matched: MatchedProvider[],
-) {
-  const safeNeed = escapeHtml(buyer.need).replace(/\n/g, '<br>');
-  const safeName = escapeHtml(buyer.name);
-  const safeEmail = escapeHtml(buyer.email);
-  const safeCompany = buyer.company ? escapeHtml(buyer.company) : null;
-  const safeBudget = buyer.budget ? escapeHtml(buyer.budget) : null;
-  const safeCategory = escapeHtml(buyer.categoryName);
-  const safeState = escapeHtml(buyer.stateCode);
-
-  // Notify each matched provider
-  for (const provider of matched) {
-    if (!provider.contact_email) continue;
-    try {
-      await sendResendEmail(
-        resendKey,
-        provider.contact_email,
-        `New matched lead from CyberBench — ${safeCategory}`,
-        `
-          <h2>You have a new matched lead from CyberBench</h2>
-          <p>A buyer looking for <strong>${safeCategory}</strong> services has been matched with your company.</p>
-          <hr>
-          <p><strong>Buyer Name:</strong> ${safeName}</p>
-          <p><strong>Email:</strong> ${safeEmail}</p>
-          ${safeCompany ? `<p><strong>Company:</strong> ${safeCompany}</p>` : ''}
-          <p><strong>State:</strong> ${safeState}</p>
-          ${safeBudget ? `<p><strong>Budget:</strong> ${safeBudget}</p>` : ''}
-          <p><strong>What they need:</strong></p>
-          <p>${safeNeed}</p>
-          <hr>
-          <p style="color:#888;font-size:12px;">You received this because you are listed on CyberBench as a provider in the ${safeCategory} category. Reply directly to ${safeEmail} to connect.</p>
-        `,
-      );
-    } catch (err) {
-      console.error(`Failed to notify provider ${provider.slug}:`, err);
-    }
-  }
-
-  // Confirmation to buyer
-  const providerListHtml = matched
-    .map(
-      (p) =>
-        `<li><strong>${escapeHtml(p.name)}</strong>${p.description ? ` — ${escapeHtml(p.description).substring(0, 120)}...` : ''}<br><a href="https://cyberbench.net/providers/${escapeHtml(p.slug)}">View profile →</a></li>`,
-    )
-    .join('');
-
-  try {
-    await sendResendEmail(
-      resendKey,
-      buyer.email,
-      `Your CyberBench match results — ${buyer.categoryName}`,
-      `
-        <h2>Here are your matched cybersecurity providers</h2>
-        <p>Hi ${safeName},</p>
-        <p>Thanks for using CyberBench. Based on your request for <strong>${safeCategory}</strong> services, we&apos;ve notified the following provider${matched.length !== 1 ? 's' : ''} about your inquiry:</p>
-        <ul style="line-height:2">${providerListHtml || '<li>No matching providers found at this time. Our team will follow up shortly.</li>'}</ul>
-        <p>Each provider has been sent your contact information and will reach out directly.</p>
-        <p>You can also browse the full directory at <a href="https://cyberbench.net/providers">cyberbench.net/providers</a>.</p>
-        <p style="color:#888;font-size:12px;">CyberBench — The Trusted Cybersecurity Directory</p>
-      `,
-    );
-  } catch (err) {
-    console.error('Failed to send buyer confirmation:', err);
-  }
-
-  // Admin notification
-  const adminEmail = process.env.ADMIN_EMAILS || 'jwilson@viso.group';
-  try {
-    await sendResendEmail(
-      resendKey,
-      adminEmail,
-      `New Get Matched request — ${buyer.categoryName}`,
-      `
-        <h2>New Get Matched Request</h2>
-        <p><strong>Buyer:</strong> ${safeName} (${safeEmail})</p>
-        ${safeCompany ? `<p><strong>Company:</strong> ${safeCompany}</p>` : ''}
-        <p><strong>Service:</strong> ${safeCategory}</p>
-        <p><strong>State:</strong> ${safeState}</p>
-        ${safeBudget ? `<p><strong>Budget:</strong> ${safeBudget}</p>` : ''}
-        <p><strong>Need:</strong></p>
-        <p>${safeNeed}</p>
-        <hr>
-        <p><strong>Matched providers (${matched.length}):</strong></p>
-        <ul>${matched.map((p) => `<li>${escapeHtml(p.name)} (${p.slug})</li>`).join('')}</ul>
-        <p><a href="https://cyberbench.net/admin">Review in Admin Panel →</a></p>
-      `,
-    );
-  } catch (err) {
-    console.error('Failed to send admin notification:', err);
   }
 }
 
@@ -232,12 +88,13 @@ export async function POST(request: NextRequest) {
     const supabase = createAdminClient();
 
     // Look up category
-    const { data: category } = await supabase
+    const { data: category, error: categoryError } = await supabase
       .from('service_categories')
       .select('id, name, slug')
       .eq('slug', categorySlug)
       .maybeSingle();
 
+    if (categoryError) throw categoryError;
     if (!category) {
       return NextResponse.json(
         { error: 'Invalid service category.' },
@@ -246,22 +103,23 @@ export async function POST(request: NextRequest) {
     }
 
     // Match providers: find active providers offering this service category.
-    // Rank: founding > verified > featured > basic. Boost same-state providers.
+    // Rank: founding > featured > verified > basic. Boost same-state providers.
     // Take top 3.
 
     // Step 1: get provider IDs for this category
-    const { data: serviceRows } = await supabase
+    const { data: serviceRows, error: servicesError } = await supabase
       .from('provider_services')
       .select('provider_id')
       .eq('category_id', category.id);
 
+    if (servicesError) throw servicesError;
     const categoryProviderIds = (serviceRows || []).map(
       (r: { provider_id: string }) => r.provider_id,
     );
 
     let providerRows: MatchedProvider[] = [];
     if (categoryProviderIds.length > 0) {
-      const { data } = await supabase
+      const { data, error: providersError } = await supabase
         .from('providers')
         .select(
           'id, name, slug, description, contact_email, is_founding, is_verified, is_featured, state_code',
@@ -272,6 +130,7 @@ export async function POST(request: NextRequest) {
         .in('status', ['active', 'claimed'])
         .eq('is_claimed', true)
         .in('id', categoryProviderIds);
+      if (providersError) throw providersError;
       providerRows = data || [];
     }
 
@@ -329,25 +188,37 @@ export async function POST(request: NextRequest) {
       .single();
 
     if (insertError || !matchRequest) {
-      // Log but don't block — still send emails
       console.error('Failed to persist match request:', insertError);
+      return NextResponse.json(
+        { error: 'Your request could not be saved. Please try again. No notifications were sent.' },
+        { status: 503 },
+      );
     } else if (matched.length > 0) {
       // Insert per-provider rows for analytics and future per-lead billing
-      const { error: mlpError } = await supabase.from('match_lead_providers').insert(
-        matched.map((p) => ({
-          match_request_id: matchRequest.id,
-          provider_id: p.id,
-        })),
-      );
-      if (mlpError) {
-        console.error('Failed to insert match_lead_providers rows:', mlpError);
+      try {
+        const { error: mlpError } = await supabase.from('match_lead_providers').insert(
+          matched.map((p) => ({
+            match_request_id: matchRequest.id,
+            provider_id: p.id,
+          })),
+        );
+        if (mlpError) {
+          console.error('Failed to insert match_lead_providers rows:', mlpError);
+        }
+      } catch (err) {
+        console.error('Provider analytics need reconciliation:', matchRequest.id, err);
       }
     }
 
-    // Send emails (non-blocking failures)
+    // Persisted intake is the receipt; notification acceptance is reported separately.
+    let notifications: Awaited<ReturnType<typeof sendMatchEmails>> = {
+      providerNotifications: Object.fromEntries(matched.map((p) => [p.id, 'failed' as const])),
+      buyerNotification: 'failed',
+      adminNotification: 'failed',
+    };
     const resendKey = process.env.RESEND_API_KEY;
     if (resendKey) {
-      await sendMatchEmails(
+      notifications = await sendMatchEmails(
         resendKey,
         {
           name: name.trim(),
@@ -362,12 +233,24 @@ export async function POST(request: NextRequest) {
       );
     } else {
       console.log(
-        `[CyberBench] Get Matched: ${name} (${email}) seeking ${category.name} — matched ${matched.length} providers. No RESEND_API_KEY, skipping email.`,
+        `[CyberBench] Request ${matchRequest.id}: email not configured; manual follow-up required.`,
       );
+    }
+
+    try {
+      const { error: notificationSaveError } = await supabase.from('match_requests')
+        .update({ notification_status: notifications }).eq('id', matchRequest.id);
+      if (notificationSaveError) throw notificationSaveError;
+    } catch {
+      // Intake is already saved: do not invite a duplicate submission after email attempts.
+      console.error('Notification status requires manual reconciliation:', matchRequest.id, notifications);
     }
 
     return NextResponse.json({
       success: true,
+      requestId: matchRequest.id,
+      providerNotificationsAccepted: Object.values(notifications.providerNotifications).filter((s) => s === 'accepted').length,
+      buyerNotificationAccepted: notifications.buyerNotification === 'accepted',
       matchCount: matched.length,
       providers: matched.map((p) => ({ name: p.name, slug: p.slug })),
     });
