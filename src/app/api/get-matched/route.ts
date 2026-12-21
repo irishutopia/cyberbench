@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/server';
 import { sendMatchEmails, type MatchedProvider } from '@/lib/get-matched';
 
+// Allow the bounded notification attempts to finish after intake is saved.
+export const maxDuration = 120;
+
 const TURNSTILE_SECRET = process.env.TURNSTILE_SECRET_KEY || '';
 
 async function verifyTurnstile(token: string, ip: string | null): Promise<boolean> {
@@ -12,6 +15,7 @@ async function verifyTurnstile(token: string, ip: string | null): Promise<boolea
   try {
     const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
+      signal: AbortSignal.timeout(10000),
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         secret: TURNSTILE_SECRET,

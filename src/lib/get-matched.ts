@@ -120,7 +120,7 @@ export async function sendMatchEmails(
         <p>Hi ${safeName},</p>
         <p>Thanks for using CyberBench. Based on your request for <strong>${safeCategory}</strong> services, we found these potential provider matches:</p>
         <ul style="line-height:2">${providerListHtml || '<li>No claimed providers currently match this request. Your request has been saved for review.</li>'}</ul>
-        <p>${acceptedCount} provider notification${acceptedCount !== 1 ? 's' : ''} accepted by our email service. Acceptance does not confirm delivery or guarantee a provider response. ${acceptedCount < matched.length ? 'Some introductions need follow-up; your request is saved.' : ''}</p>
+        <p>Introductions have been requested for ${acceptedCount} of ${matched.length} providers. Provider responses are not guaranteed. ${acceptedCount < matched.length ? 'Some introductions need follow-up; your request is saved.' : ''}</p>
         <p>You can also browse the full directory at <a href="https://cyberbench.net/providers">cyberbench.net/providers</a>.</p>
         <p style="color:#888;font-size:12px;">CyberBench — The Trusted Cybersecurity Directory</p>
       `,

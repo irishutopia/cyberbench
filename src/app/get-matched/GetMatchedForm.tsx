@@ -150,12 +150,12 @@ export default function GetMatchedForm() {
         {result.matchCount > 0 ? (
           <>
             <p className="mt-2 text-muted-foreground">
-              Your request is saved. Our email service accepted notifications for {result.providerNotificationsAccepted} of {result.matchCount} providers.
-              Acceptance does not confirm delivery or guarantee a response.
+              Your request is saved. Introductions have been requested for {result.providerNotificationsAccepted} of {result.matchCount} providers.
+              Provider responses are not guaranteed.
               {result.providerNotificationsAccepted < result.matchCount && ' Some introductions need follow-up.'}
               {result.buyerNotificationAccepted
-                ? ' Your confirmation email was also accepted; check your inbox and spam folder.'
-                : ' We could not confirm your confirmation email was accepted. Keep these results; you do not need to resubmit.'}
+                ? ' Check your inbox and spam folder for your confirmation email.'
+                : ' Your email confirmation could not be confirmed. Keep these results; you do not need to resubmit.'}
             </p>
             <ul className="mt-4 space-y-2 text-left">
               {result.providers.map((p) => (

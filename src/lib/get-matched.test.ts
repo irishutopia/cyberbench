@@ -29,13 +29,13 @@ test('mixed notifications distinguish missing addresses, failure, acceptance and
   assert.deepEqual(result.providerNotifications, { 'provider-1': 'accepted', missing: 'missing_email', failed: 'failed' });
   assert.equal(result.buyerNotification, 'accepted');
   const html = sent.find((m) => m.to === buyer.email)!.html;
-  assert.match(html, /1 provider notification accepted/);
+  assert.match(html, /Introductions have been requested for 1 of 3 providers/);
   assert.match(html, /Some introductions need follow-up/);
   assert.doesNotMatch(html, /will reach out directly|we&apos;ve notified/);
 });
 
 // Compile the real route with only external boundaries replaced. All requests stay offline.
-function routeFixture(options: { insertError?: boolean; providers?: typeof provider[]; queryError?: boolean } = {}) {
+function routeFixture(options: { insertError?: boolean; providers?: typeof provider[]; queryError?: boolean; statusError?: boolean } = {}) {
   const calls: { table: string; action: string; payload?: unknown }[] = [];
   let notifications = 0;
   const db = { from(table: string) {
@@ -49,6 +49,7 @@ function routeFixture(options: { insertError?: boolean; providers?: typeof provi
         if (table === 'service_categories') return Promise.resolve(resolve({ data: { id: 'category', name: 'Advisory' } }));
         if (table === 'provider_services') return Promise.resolve(resolve(options.queryError ? { error: new Error('read failed') } : { data: [{ provider_id: provider.id }] }));
         if (table === 'providers') return Promise.resolve(resolve({ data: options.providers ?? [provider] }));
+        if (table === 'match_requests' && action === 'update' && options.statusError) return Promise.resolve(resolve({ error: new Error('status write failed') }));
         if (table === 'match_requests' && action === 'insert') return Promise.resolve(resolve(options.insertError ? { error: new Error('insert failed') } : { data: { id: 'request-1' } }));
         return Promise.resolve(resolve({ data: null, error: null }));
       },
@@ -116,3 +117,29 @@ for (const scenario of ['zero', 'missing email', 'accepted', 'email failure', 'u
     assert.ok(fixture.calls.some((call) => call.table === 'match_requests' && call.action === 'update'));
   });
 }
+
+
+test('notification timeout preserves saved receipt and does not retry email attempts', async (t) => {
+  isolate(t);
+  let attempts = 0;
+  t.mock.method(globalThis, 'fetch', async () => {
+    attempts++;
+    throw new DOMException('Timed out', 'TimeoutError');
+  });
+  const fixture = routeFixture();
+  const response = await fixture.post();
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).requestId, 'request-1');
+  assert.equal(attempts, 3); // One provider, one buyer, one admin; no retries.
+});
+
+test('status persistence failure after email acceptance preserves receipt', async (t) => {
+  isolate(t);
+  t.mock.method(globalThis, 'fetch', async () => new Response('{}', { status: 200 }));
+  const fixture = routeFixture({ statusError: true });
+  const response = await fixture.post();
+  assert.equal(response.status, 200);
+  const data = await response.json();
+  assert.equal(data.requestId, 'request-1');
+  assert.equal(data.providerNotificationsAccepted, 1);
+});
